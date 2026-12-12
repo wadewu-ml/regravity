@@ -454,7 +454,7 @@ function main() {
         return;
     }
 
-    if ((!prevState || !prevState.lastFingerprint) && (lines.length - 1 - lastCompactIdx) > COLD_START_STEP_GAP) {
+    if (!prevState && (lines.length - 1 - lastCompactIdx) > COLD_START_STEP_GAP) {
         writeStateFile(statePath, {
             lastFingerprint: fingerprint,
             lastSize: currentSize,

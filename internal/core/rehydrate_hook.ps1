@@ -302,7 +302,7 @@ try {
         Save-StateFile $statePath @{ lastFingerprint = $fp; lastSize = $currentSize; updatedAt = $nowIso }
         Emit-Empty
     }
-    if ((-not $prev -or -not $prev.lastFingerprint) -and ($lines.Count - 1 - $lastIdx) -gt 12) {
+    if ((-not $prev) -and ($lines.Count - 1 - $lastIdx) -gt 12) {
         Save-StateFile $statePath @{ lastFingerprint = $fp; lastSize = $currentSize; skippedColdStart = $true; updatedAt = $nowIso }
         Emit-Empty
     }

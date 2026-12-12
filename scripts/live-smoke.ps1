@@ -55,6 +55,14 @@ try {
         & $exe @applyArgs --effort-slider --no-restart
         if ($LASTEXITCODE -ne 0) { throw "Temporary slider apply failed ($LASTEXITCODE)." }
         $applyArgs += '--effort-slider=false'
+    } else {
+        $boolArg = { param($on) if ($on) { 'true' } else { 'false' } }
+        $applyArgs += @(
+            "--session-metrics=$(& $boolArg ($before['Session metrics'] -eq 'enabled'))",
+            "--effort-slider=$(& $boolArg ($before['Effort slider'] -eq 'enabled'))",
+            "--floating-hud=$(& $boolArg ($before['Floating HUD'] -eq 'enabled'))",
+            "--account-models=$(& $boolArg ($before['Accounts/models'] -eq 'true'))"
+        )
     }
     # A separate installation still shares Electron's single-instance lock by default.
     # Only the copied-installation mode needs a profile-specific launch.

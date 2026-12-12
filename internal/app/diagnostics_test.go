@@ -46,7 +46,9 @@ func TestDiagnosticsFindProviderEventsWithDamagedArchive(t *testing.T) {
 			Runtime string
 			Events  []diagnosticEvent
 		}
-		data := diagnostics(t.Context(), core.NewService(nil), dir)
+		svc := core.NewService(nil)
+		svc.HooksDir = t.TempDir()
+		data := diagnostics(t.Context(), svc, dir)
 		if err := json.Unmarshal([]byte(data), &report); err != nil {
 			t.Fatal(err)
 		}

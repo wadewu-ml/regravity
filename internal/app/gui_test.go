@@ -34,7 +34,9 @@ func TestInitialDetectionKeepsChosenInstallation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	app := NewApp(core.NewService(nil), "")
+	svc := core.NewService(nil)
+	svc.HooksDir = t.TempDir()
+	app := NewApp(svc, "")
 	if _, err := app.GetStatus(); err != nil || app.currentDir() != wantDetected {
 		t.Fatalf("initial detection selected %q instead of %q: %v", app.currentDir(), wantDetected, err)
 	}

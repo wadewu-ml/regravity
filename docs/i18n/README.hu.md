@@ -1,10 +1,10 @@
 <div align="center">
   <h1><img src="../images/regravity.svg" width="100%" alt="Regravity · Google Antigravity · Windows x64"></h1>
-  <p>Hordozható Windows-eszköz a <strong>Google Antigravity</strong> alkalmazáshoz: 18 fordítási csomag, munkamenet-mutatók és keretek, gondolkodási szint csúszkája, lebegő állapotsor, helyi munkamenet-használat és archívumkezelés, Google-fiókváltás, valamint ChatGPT és OpenAI-kompatibilis modellek. A beállítóablak 19 nyelven érhető el.</p>
+  <p><strong>Fordítsa le a felületet, kövesse a kvótákat, és használja saját modelljeit az Antigravityben.</strong></p>
   <p>
-    <a href="https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe"><img src="https://img.shields.io/badge/Download-Latest_(Windows_x64)-087F68?style=for-the-badge" alt="A stabil kiadás letöltése Windows x64 rendszerre"></a>
+    <a href="https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe"><img src="https://img.shields.io/badge/Download-Latest_(Windows_x64)-087F68?style=for-the-badge" alt="A legújabb Regravity letöltése Windows x64 rendszerre"></a>
     <a href="https://github.com/wadewu-ml/regravity/releases"><img src="https://img.shields.io/badge/Releases-GitHub-26344D?style=for-the-badge&logo=github" alt="Kiadások a GitHubon"></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.40.0_tested-26344D?style=for-the-badge" alt="Antigravity 2.40.0 verzióval tesztelve">
+    <img src="https://img.shields.io/badge/Antigravity-2.40.0_tested-26344D?style=for-the-badge" alt="Antigravity App 2.40.0 verzióval tesztelve">
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-26344D?style=for-the-badge" alt="MIT-licenc"></a>
   </p>
   <p>
@@ -14,144 +14,134 @@
   </p>
 </div>
 
-## Első lépések
+[Gyors kezdés](#gyors-kezdés) · [Csevegésvezérlők](#csevegésvezérlők) · [Fiókok és modellek](#fiókok-és-modellek) · [Munkamenetek és hálózat](#munkamenetek-és-hálózat) · [Frissítés és visszaállítás](#frissítés-és-visszaállítás) · [CLI](#powershell)
 
-1. Indítsa el a `regravity.exe` fájlt. A bal oldalsáv alján válassza a **Magyar** nyelvet a beállítóablakhoz; a közvetlenül fölötte lévő **Fiókadatok elrejtése** kapcsoló minden nézetben kitakarja az érzékeny adatokat képernyőképekhez, a **Beállítások** részben pedig a **Megjelenés** opciót válthatja **Rendszer**, **Világos** és **Sötét** mód között.
-2. A **Nyelv** részben válassza a **Magyar** lehetőséget (vagy hagyja **English** nyelven). Nyissa meg a **Funkciók** menüpontot a bal oldalsávon, és igény szerint kapcsolja be a **Munkamenet-mutatók**, a **Gondolkodási szint csúszkája**, a **Lebegő állapotsor** vagy a **Kontextus-helyreállítás tömörítés után** funkciót. Ha a program helye hibás, a **Hely módosítása** gombbal válassza ki az `Antigravity.exe` fájlt tartalmazó mappát.
-3. Mentse a munkáját, zárja be az Antigravityt, majd kattintson a **Módosítások alkalmazása** gombra. Az Antigravity újraindulása után bezárhatja a Regravityt.
+## Gyors kezdés
+
+[Töltse le a regravity.exe fájlt](https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe) **Windows x64** rendszerre, és futtassa közvetlenül. A beállítóablak bal alsó sarkában 19 nyelv közül választhat.
+
+1. **Ellenőrizze a mappát.** Szükség esetén a **Hely módosítása** gombbal válassza ki az `Antigravity.exe` fájlt tartalmazó mappát.
+2. **Válassza ki a beállításokat.** A **Nyelv** részben válasszon a 18 fordítás közül (például **Magyar**), vagy tartsa meg az angolt. A fordítás nem módosítja a promptokat és a csevegési előzményeket. A **Funkciók** alatt csak a kívánt vezérlőket kapcsolja be.
+3. **Mentse a munkáját**, és lépjen ki az Antigravityből. Kattintson a **Módosítások alkalmazása** gombra. Miután az Antigravity újraindult, bezárhatja a Regravityt.
 
 > [!WARNING]
-> A kényszerített kilépés megszakítja a futó munkameneteket, és a nem mentett módosítások elveszhetnek.
-
-<p align="center"><a href="../images/language-settings.webp"><img src="../images/language-settings.webp" width="580" alt="Beállítóablak"></a></p>
-
-## Munkamenet-mutatók és gondolkodási szint
-
-Ha van elegendő hely, a modellválasztó melletti jelző kibővül, és megjeleníti az aktuális modell keretét és a streamelési sebességet. A jelző fölé húzva a mutatót megtekintheti a Google fennmaradó kereteit modellcsoportonként. A százalékérték fölött a megújulás helyi ideje jelenik meg. Modellhívás után minden panel mutatja a kontextushasználatot, a streamelési sebességet, a gondolkodási tokeneket is beleszámító teljes sebességet, a gyorsítótár-találati arányt és az első tokenig eltelt időt. Kattintással rögzítheti vagy bezárhatja a panelt. A fejléc gombjával az **Automatikus** és a **Csak gyűrű** mód között válthat.
-
-<p align="center"><a href="../images/session-quota-before-first-call.webp"><img src="../images/session-quota-before-first-call.webp" width="420" alt="Fennmaradó modellkeret"></a></p>
-
-Ha a modell több gondolkodási szintet támogat, a modell menüjében megjelenik egy csúszka. Húzza a kívánt szintre, majd engedje el. A panel és a csúszka az Antigravityben alkalmazott nyelvet követi.
-
-<p align="center"><a href="../images/thinking-effort-high.webp"><img src="../images/thinking-effort-high.webp" width="310" alt="Magas gondolkodási szint"></a> <a href="../images/thinking-effort-max.webp"><img src="../images/thinking-effort-max.webp" width="310" alt="Maximális szint"></a></p>
-
-## Frissítés és visszaállítás
-
-- Ha a Regravity frissítése módosítja a fordítást vagy a kiegészítő funkciókat, a változások használatához kattintson az **Ismételt alkalmazás** gombra. Ha az Antigravity frissítése felülírja a fordítást, ellenőrizze a kompatibilitást, majd alkalmazza újra a beállításokat. Vegye figyelembe, hogy a Google-fiókváltás és a külső modellek egy újabb Antigravity-verzión a hozzá illő Regravity-frissítés megjelenéséig elérhetetlenek maradhatnak — ha ezekre támaszkodik, halassza el az Antigravity frissítését.
-- A bal oldalsávon lévő **Beállítások** pont melletti kék pötty új kiadást jelez — megnyitva megtekintheti a kiadási megjegyzéseket és helyben frissíthet. Az automatikus ellenőrzés a **Beállítások** részben kapcsolható ki-be, a kézi **Frissítések keresése** gomb pedig mindig elérhető. Ha az alkalmazáson belüli frissítés nem érhető el, töltse le a(z) [`regravity.exe`](https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe) fájlt, zárja be a Regravityt, és cserélje le a régi futtatható fájlt. A beállítások megmaradnak.
-- Az eredeti hivatalos verzió visszaállításához zárja be az Antigravityt, nyissa meg a **Beállítások** pontot a bal oldalsávon, kattintson az **Eredeti verzió visszaállítása** gombra, majd erősítse meg.
-
-> Őrizze meg az első alkalmazáskor létrejövő `resources/app.asar.clean-backup` fájlt. A Regravity ebből állítja vissza az eredeti alkalmazást.
-
-### Lebegő állapotsor
-
-Kapcsolja be a **Lebegő állapotsor** funkciót a bal oldalsáv **Funkciók** részében, majd alkalmazza a módosításokat:
-
-- **Háttértevékenység egy pillantásra** — Amíg az Antigravity nincs fókuszban, egy kompakt lebegő ablak kétsoros tételekben listázza a futó, jóváhagyásra váró, befejezett és hibás beszélgetéseket állapotikonokkal, eltelt idővel és munkaterület-címkékkel. Egy sorra kattintva visszaállítja az Antigravity ablakát, és közvetlenül az adott beszélgetésre ugrik.
-- **Mini kapszula, törlés és intelligens elrejtés** — Összecsukhatja az állapotsort vékony, állapotonkénti számlálókat mutató mini kapszulává, áthúzhatja bárhová (átméretezéskor a legközelebbi képernyőszélhez igazodva marad), és egyenként vagy egyszerre is eltüntetheti a befejezett sorokat. Bezárás után rejtve marad, amíg egy másik beszélgetés jóváhagyásra nem vár, be nem fejeződik vagy hibára nem fut.
-- **Hálózat teszt** *(beépített, kérésre)* — Felismeri a rendszer/környezeti proxyt és a TUN adaptereket, ellenőrzi az IPv4/IPv6 kilépést, teszteli az AI-szolgáltatásokat (Google, Antigravity API, Gemini, ChatGPT, Claude, Grok, Meta AI, Perplexity, GitHub és egyéni szolgáltatások) vagy a teljes tesztet streaminggel, valamint sebességtesztet és anonimizált jelentést kínál.
-- **Beépített beállítási fiók** — A sáv fogaskerék ikonjára kattintva állíthatja be az **Átlátszóság** (55%–100%, becsukott fióknál egérrávitelre 100%-ra áll vissza), a **Mindig felül**, a **Megjelenítés aktív Antigravity mellett is** és a **Hangjelzés** opciókat.
+> Ha az Antigravity a rendszertálcán futva marad, ott is lépjen ki belőle. A **Kényszerített kilépés és újrapróbálás** megszakíthatja a munkameneteket, és nem mentett módosítások elvesztésével járhat.
 
 <p align="center">
-  <a href="../images/floating-hud.webp">
-    <img src="../images/floating-hud.webp" width="600" alt="Lebegő állapotsor világos módban összecsukott mini kapszulával és sötét módban a beépített beállítási fiókkal">
-  </a>
-  <br>
-  <sub>Lebegő állapotsor világos módban (kibontott kártya és mini kapszula) és sötét módban, nyitott beépített beállítási fiókkal.</sub>
+  <a href="../images/language-settings.webp"><img src="../images/language-settings.webp" width="58%" alt="A Regravity beállítóablaka az Antigravity v2.37.0 verzióval, az oldalsávval és a kiválasztott egyszerűsített kínai nyelvvel"></a>
+  <a href="../images/session-quota-before-first-call.webp"><img src="../images/session-quota-before-first-call.webp" width="40%" alt="Munkamenet-mutatók és fennmaradó modellkeretek panelje a modellválasztó melletti gyűrű fölött"></a>
 </p>
 
-### Kontextus-helyreállítás tömörítés után
+<p align="center"><sub>Beállítóablak Antigravity 2.37.0 verzión · Modellkeretek az első hívás előtt</sub></p>
 
-A **Kontextus-helyreállítás tömörítés után** kapcsoló a Regravity ablakban azonnal életbe lép — nincs szükség a **Módosítások alkalmazása** gombra vagy az Antigravity újraindítására:
+## Csevegésvezérlők
 
-- **Beavatkozásmentes hook és automatikus futtatókörnyezet** — Automatikusan választ helyi futtatókörnyezetet `Node.js → Python 3 → PowerShell` sorrendben, létrehozza a segédszkriptet, és a meglévő egyéni hookok megőrzésével hozzáadja a `regravity-compact-rehydrate` (`PreInvocation`) bejegyzést a `~/.gemini/config/hooks.json` fájlhoz. Kikapcsoláskor a bejegyzés és a szkript is törlődik (az **Eredeti verzió visszaállítása** csak a klienst állítja vissza, a `hooks.json` fájlt nem érinti).
-- **Új tömörítésenként egyszer fut le** — A normál körök azonnal `{}` választ adnak minimális terheléssel. Csak új tömörítési esemény megjelenésekor szúr be egyszer egy tömör összefoglalót (kezdeti és legutóbbi felhasználói kérések, nemrég módosított és megtekintett fájlok, legutóbbi fő műveletek), kihagyva a bekapcsolás előtti régebbi tömörítéseket.
-- **Automatikus kitakarás és opcionális használat** — A gyakori titkos adatokat (Bearer tokenek, API-kulcsok, privát kulcsok stb.) beszúrás előtt automatikusan kitakarja, a méretet pedig korlátozza (alapértelmezésben 16 KB). Hagyd kikapcsolva, ha a beépített tömörítés elegendő; kapcsold be, ha a hosszú beszélgetések hajlamosak elfelejteni a korai megkötéseket vagy újra keresni a fájlokat.
+| Kapcsolja be a Funkciók alatt | Hol használható |
+| --- | --- |
+| **Munkamenet-mutatók** | Vigye az egeret a modellválasztó melletti gyűrű fölé az 5 órás és heti keretek, valamint a megújulási idők megtekintéséhez. Hívás után látható a kontextushasználat, a sebesség, a gyorsítótár-találatok és az első tokenig eltelt idő. |
+| **Gondolkodási szint csúszkája** | Nyissa meg a modellválasztót, húzza a csúszkát egy támogatott szintre, majd engedje el az alkalmazáshoz. |
+| **Lebegő állapotsor** | Kövesse a háttérben futó csevegéseket és a jóváhagyási kéréseket, majd kattintson egy sorra a visszatéréshez. A lenyíló fiókban összecsukhatja a sávot, illetve állíthatja az átlátszóságot és a hangjelzést. |
+| **Tömörítés utáni memóriasegéd** | Egy hosszú csevegés tömörítése után a következő hívás egyszeri összefoglalót kap a kérésekről, az aktív lépésekről, a legutóbbi hibákról, a fájlokról és az elérhető Git-állapotról. |
 
-### Szolgáltatók és modellek
+A **Tömörítés utáni memóriasegéd** azonnal életbe lép. Egy `PreInvocation` hookot telepít a `~/.gemini/config/hooks.json` fájlba Node.js, Python 3 vagy PowerShell használatával. Az összefoglaló kiszűri a gyakori titkos kulcsokat, alapértelmezett korlátja pedig 16 KiB. Hagyja kikapcsolva, ha nem szeretné, hogy a munkaterület részletei bekerüljenek a modell kontextusába.
 
-> [!IMPORTANT]
-> A Google-fiókváltás és a külső modellek integrációja ellenőrzött Antigravity-kiadást igényel (jelenleg **2.40.0** Windows x64-en). Új Antigravity-frissítés után ez a két funkció átmenetileg elérhetetlenné válhat, amíg meg nem jelenik a hozzá illő Regravity-kiadás (a fordításokat és a többi bővítést ez általában nem érinti). Ha ezekre támaszkodik, halassza el az Antigravity frissítését, amíg a Regravity támogatja az új verziót.
+<a href="../images/floating-hud.webp"><img src="../images/floating-hud.webp" width="100%" alt="Lebegő állapotsor világos módban összecsukott mini kapszulával és sötét módban a beépített beállítási fiókkal"></a>
 
-Nyissa meg a **Google-fiókok** vagy a **Szolgáltatók és modellek** részt a bal oldalsávon, és engedélyezze az Antigravity 2.40.0 Windows x64-es verziójához:
-
-- **Google-fiókok és ChatGPT-előfizetés** — Jelentkezzen be a Google-fiókba az Antigravityben, majd a Regravityben válassza a **Jelenlegi fiók mentése** lehetőséget. További Google-fiók hozzáadásához válassza a **Google-fiók hozzáadása** lehetőséget az aktuális fiók mentéséhez és az Antigravity bejelentkezési képernyőre való újraindításához, majd jelentkezzen be ott — a Regravity automatikusan menti az új fiókot. A mentett fiókok megjelenítik az előfizetési szint jelvényeit (`FREE`, `PRO`, `ULTRA`) és a modellcsoportonként fennmaradó kereteket a megújulási idővel együtt, így a **Váltás és újraindítás** előtt ellenőrizheti a rendelkezésre állást. A ChatGPT-hez jelentkezzen be az alapértelmezett böngészőben, vagy másolja át a hivatkozást egy másik böngészőbe; minden Google-fiók ugyanazokat a helyi projekteket és előzményeket használja. A **Modellek** alatt válassza ki a ChatGPT-modelleket és alkalmazza egyszer. Orchestrator-hozzáféréssel engedélyezheti a GPT-végrehajtást (Neon tervezés + GPT végrehajtás).
-- **Egyéni OpenAI-kompatibilis szolgáltatások** — A **Szolgáltatók → Egyéni szolgáltatások** részben adja meg a nevet és az API-alapcímet, API-kulcsot pedig csak akkor, ha a szolgáltatás hitelesítést igényel (hitelesítés nélküli szolgáltatásoknál üresen hagyható), majd válassza a **Chat Completions** (alapértelmezett) vagy a **Responses** protokollt (helyi átjárók, pl. Magpie: `http://127.0.0.1:3425/v1`). Töltse le a listát vagy adjon meg modellazonosítót; a **Modellbeállítások** alatt tesztelheti a szöveg/eszköz visszajelzést és megadhatja a kontextusablakot (alapértelmezés: 8 192 token). Orchestrator-hozzáféréssel külön engedélyezheti az egyéni szolgáltatások modelljeit is végrehajtóként, és ellenőrizheti a kontextusablakot a **Modellbeállítások** alatt.
-- **Külön kapcsolók, Gyors mód és adatvédelem** — A ChatGPT és minden egyéni szolgáltatás külön kapcsolóval rendelkezik. Az újonnan hozzáadott szolgáltatás alapértelmezésben ki van kapcsolva, és az első modell kiválasztásakor függőben lévőként jelenik meg: az **Alkalmazás és újraindítás** gombbal aktiválhatja, a **Módosítások elvetése** gombbal pedig elvetheti a függőben lévő módosításokat. Kikapcsoláskor a modellek elrejtésre kerülnek, a fiókok, kulcsok, kijelölések és az Orchestrator végrehajtói beállítások megmaradnak. Támogatott ChatGPT-modelleknél a név melletti villám ikon kapcsolja a **Gyors módot** (több előfizetési keretet használ; fiókonként és modellenként mentve, a gondolkodási szinttől függetlenül). A bal oldalsáv alján található **Fiókadatok elrejtése** kapcsolóval az egész alkalmazásban kitakarhatja a telepítési útvonalakat, a fiókokat, a szolgáltatás-URL-eket, a munkamenet-használatot, a munkameneteket és a naplókat.
-- **Adatirányítás, fiókváltás és törlés** — Előfizetéses vagy egyéni modellek használatakor az előzmények, releváns kód és eszközeredmények az adott fiókkal/kulccsal kerülnek az OpenAI-hoz vagy a megadott végponthoz. A ChatGPT-fiókváltás megerősítést kér és újraindítás nélkül lép életbe (a folyamatban lévő eszközeredmények a kérő fiókhoz térnek vissza), míg a Google-fiókváltás a **Váltás és újraindítás** gombbal történik. Kikapcsoláskor vagy visszaállításkor a helyi adatok megmaradnak: a ChatGPT leválasztásához távolítsa el a Regravityben; az alapértelmezett Google-fiók nem távolítható el, csak az inaktív további Google-profilok törölhetők a Regravityben, miután kijelentkezett az Antigravityben és másik profilra váltott.
+<details>
+<summary>A magas és a maximális gondolkodási szint összehasonlítása</summary>
 
 <p align="center">
-  <a href="../images/google-accounts.webp"><img src="../images/google-accounts.webp" width="580" alt="Mentett Google-fiókok ULTRA, PRO és FREE szintjelvényekkel és modellcsoportonkénti keretsávokkal"></a>
-  <br>
-  <sub>Mentett Google-fiókok előfizetési szintjelvényekkel és modellcsoportonkénti keretáttekintéssel (adatvédelmi kitakarással).</sub>
+  <a href="../images/thinking-effort-high.webp"><img src="../images/thinking-effort-high.webp" width="49%" alt="Modellválasztó magasra állított gondolkodási szinttel"></a>
+  <a href="../images/thinking-effort-max.webp"><img src="../images/thinking-effort-max.webp" width="49%" alt="Modellválasztó maximálisra állított gondolkodási szinttel"></a>
+</p>
+</details>
+
+## Fiókok és modellek
+
+> [!IMPORTANT]
+> A Google-fiókváltás és a külső modellek ellenőrzött Antigravity-kiadást igényelnek (jelenleg **2.40.0** Windows x64 rendszeren). Ha ezekre támaszkodik, halassza el az Antigravity frissítését a hozzá illő Regravity-kiadás megjelenéséig.
+
+- **Google-fiókok**: Jelentkezzen be az Antigravityben, majd a **Google-fiókok** (`Google 账号`) részben kattintson a **Jelenlegi fiók mentése** gombra. A **Google-fiók hozzáadása** gombbal további fiókokat vehet fel közös helyi projektekkel és előzményekkel, áttekintheti a `FREE`/`PRO`/`ULTRA` szinteket és kereteket, a **Váltás és újraindítás** gombbal pedig válthat közöttük.
+- **ChatGPT és egyéni szolgáltatások**: A **Szolgáltatók és modellek** (`供应商和模型`) részben jelentkezzen be a ChatGPT-be, vagy adjon hozzá egyéni OpenAI-kompatibilis szolgáltatásokat (**Chat Completions** vagy **Responses**, beleértve a helyi loopback átjárókat). Válasszon modelleket, ellenőrizze őket kötegelten a **Kijelöltek tesztelése** gombbal, kapcsolja be a gyors módot (**Fast mode**) a támogatott ChatGPT-modelleknél, és igény szerint engedélyezze az Orchestrator-végrehajtást szolgáltatótípusonként.
+- **Adatvédelem és karbantartás**: Minden szolgáltató külön kapcsolóval rendelkezik; kikapcsoláskor a mentett kulcsok és modellkijelölések megmaradnak. A **Fiókadatok elrejtése** (`隐私打码`) az egész alkalmazásban kitakarja az elérési utakat, a fiókokat, az URL-címeket, az IP-címeket és a naplókat.
+
+<p align="center">
+  <a href="../images/google-accounts.webp"><img src="../images/google-accounts.webp" width="560" alt="Mentett Google-fiókok ULTRA, PRO és FREE szintjelvényekkel, valamint modellcsoportonkénti keretsávokkal"></a>
 </p>
 
 <p align="center">
   <a href="../images/providers.webp"><img src="../images/providers.webp" width="49%" alt="Szolgáltatók kapcsolói elrejtett fiókadatokkal"></a>
-  <a href="../images/model-selection.webp"><img src="../images/model-selection-preview.webp" width="49%" alt="Több modell kiválasztása a csevegéshez"></a>
+  <a href="../images/model-selection.webp"><img src="../images/model-selection-preview.webp" width="49%" alt="Több modell kiválasztása csevegéshez"></a>
 </p>
+
+<details>
+<summary>A modellmenü, a gyors mód és az Orchestrator megtekintése</summary>
 
 <table>
   <tr>
     <td width="35%" valign="top">
       <p align="center">
-        <a href="../images/chat-model-menu.webp"><img src="../images/chat-model-menu.webp" width="305" alt="Modellválasztó és a gondolkodási szint csúszkája a csevegésben"></a><br>
-        <sub>Modellválasztó és a gondolkodási szint csúszkája a csevegésben</sub>
+        <a href="../images/chat-model-menu.webp"><img src="../images/chat-model-menu.webp" width="305" alt="Csevegési modellválasztó és gondolkodási szint csúszkája"></a><br>
+        <sub>Csevegési modellválasztó és gondolkodási szint csúszkája</sub>
       </p>
     </td>
     <td width="65%" valign="middle">
       <p align="center">
-        <a href="../images/chat-fast-mode.webp"><img src="../images/chat-fast-mode.webp" width="360" alt="A GPT-6.2 Sol gyors módjának súgója kétszeres sebességet és nagyobb keretfelhasználást jelez"></a><br>
-        <sub>A GPT-6.2 Sol gyors módjának súgója kétszeres sebességet és nagyobb keretfelhasználást jelez</sub>
+        <a href="../images/chat-fast-mode.webp"><img src="../images/chat-fast-mode.webp" width="360" alt="A GPT-6.2 Sol gyors módjának buboréksúgója: 2× sebesség és magasabb felhasználás"></a><br>
+        <sub>A GPT-6.2 Sol gyors módjának buboréksúgója: 2× sebesség és magasabb felhasználás</sub>
       </p>
       <p align="center">
-        <a href="../images/orchestrator-models.webp"><img src="../images/orchestrator-models.webp" width="570" alt="Az Orchestrator beállításai: a Gemini 4 Neon tervez, a GPT-6.2 Sol végrehajtja a feladatokat"></a><br>
-        <sub>Az Orchestrator beállításai: a Gemini 4 Neon tervez, a GPT-6.2 Sol végrehajtja a feladatokat</sub>
+        <a href="../images/orchestrator-models.webp"><img src="../images/orchestrator-models.webp" width="570" alt="Orchestrator-beállítások: a Gemini 4 Neon tervez, a GPT-6.2 Sol végrehajt"></a><br>
+        <sub>Orchestrator-beállítások: a Gemini 4 Neon tervez, a GPT-6.2 Sol végrehajt</sub>
       </p>
     </td>
   </tr>
 </table>
+</details>
 
-### Munkamenet-használat és helyi munkamenet-archívum
+## Munkamenetek és hálózat
 
-Mindkét nézet közvetlenül a Regravityben érhető el, és csak olvasási módban vizsgálja a helyi Antigravity-adatokat — nincs szükség a kliens módosítására vagy újraindítására:
+Ezek az eszközök az Antigravity módosítása nélkül, közvetlenül a Regravityben működnek.
 
-- **Munkamenet-használat** — Átvizsgálja a helyi beszélgetési adatbázisokat, és összegzi az összes tokent, a gyorsítótár-találati arányt, az aktivitási hőtérképet, a napi trendeket, valamint a modellek és munkaterületek szerinti bontást.
-- **Munkamenetek** — Teljes szöveges keresés címekben, üzenetekben és kódban; munkaterület szerinti szűrés és rendezés (legújabb, legrégebbi, projekt szerinti csoportosítás, méret, üzenetszám); beszélgetésolvasó összecsukható gondolkodási blokkokkal, összevont egymást követő eszközlépésekkel és **Eszközök mutatása** kapcsolóval (másoláskor és `.md` exportáláskor is érvényesül); kereshető jegyzetekkel ellátható üzenet- és teljes munkamenet-könyvjelzők; valamint egyedi vagy csoportos törlés a Windows Lomtárába.
+- **Munkamenet-használat**: összesíti a tokeneket, a gyorsítótár-találatokat, a napi aktivitást és a modellek szerinti megoszlást. A legutóbbi csevegések munkaterület vagy kulcsszó alapján szűrhetők.
+- **Munkamenetek**: keresés a helyi előzményekben. Olvasson Markdownt, csukja össze a gondolatmeneteket és az eszközhívásokat, könyvjelzőzzön jegyzetekkel, exportáljon Markdownba, vagy helyezze a régi munkameneteket a Lomtárba.
+- **Hálózat teszt**: összeveti a proxybeállításokat és az IPv4/IPv6-régiókat. Futtasson AI-szolgáltatásellenőrzést vagy vegye bele a streamingszolgáltatásokat is, mérjen sebességet és jittert, majd másoljon anonimizált jelentést.
 
 <p align="center">
   <a href="../images/session-usage.webp"><img src="../images/session-usage.webp" width="49%" alt="Munkamenet-használati áttekintés tokenösszesítéssel, aktivitási hőtérképpel és napi trenddel"></a>
   <a href="../images/sessions-archive.webp"><img src="../images/sessions-archive.webp" width="49%" alt="Helyi munkamenet-archívum sötét módban könyvjelzőkkel, gondolkodási blokkal és eszközhívás-kapcsolóval"></a>
-  <br>
-  <sub>Munkamenet-használati áttekintés (világos mód) és helyi munkamenet-archívum olvasója (sötét mód).</sub>
 </p>
+
+## Frissítés és visszaállítás
+
+- **Frissítés**: nyissa meg a **Beállítások** lapot a kék pötty megjelenésekor, vagy cserélje le a futtatható fájlt. A kliens vagy az eszköz frissítése után nyissa meg újra a Regravityt, és kattintson az **Ismételt alkalmazás** gombra. A beállítóablak megnyitása a bekapcsolt memóriasegédet is frissíti.
+- **Visszaállítás**: mentse a munkáját, lépjen ki az Antigravityből, majd válassza a **Beállítások → Eredeti verzió visszaállítása** lehetőséget. Őrizze meg a `resources/app.asar.clean-backup` fájlt. A memóriasegéd eltávolításához kapcsolja ki azt külön a **Funkciók** alatt.
 
 ## PowerShell
 
-A parancsokat a `regravity.exe` fájlt tartalmazó mappában futtassa.
+Az `en` helyére a `.\regravity.exe locales` parancs bármely nyelvkódját beírhatja.
 
-A szolgáltatók be- és kikapcsolására szolgáló parancsok az Antigravity felületét is angolra állítják. A magyar felület megtartásához az `en` helyett írjon `hu`-t.
+| Feladat | Parancs |
+| --- | --- |
+| Nyelvkódok listázása | `.\regravity.exe locales` |
+| Magyar nyelv alkalmazása | `.\regravity.exe apply --locale hu` |
+| Mutatók / csúszka / állapotsor | `.\regravity.exe apply --locale en --session-metrics --effort-slider --floating-hud` |
+| Szolgáltatók be- és kikapcsolása | `.\regravity.exe apply --locale en --account-models` / `.\regravity.exe apply --locale en --account-models=false` |
+| Tömörítés utáni memóriasegéd | `.\regravity.exe rehydrate --enable` / `.\regravity.exe rehydrate --disable` |
+| Állapot / diagnosztika / visszaállítás | `.\regravity.exe status` / `doctor` / `restore` |
 
-```powershell
-.\regravity.exe locales
-.\regravity.exe apply --locale hu
-.\regravity.exe apply --locale en --session-metrics
-.\regravity.exe apply --locale en --effort-slider
-.\regravity.exe apply --locale en --floating-hud
-.\regravity.exe apply --locale en --account-models
-.\regravity.exe apply --locale en --account-models=false
-.\regravity.exe rehydrate --enable
-.\regravity.exe rehydrate --disable
-.\regravity.exe doctor
-.\regravity.exe status
-.\regravity.exe restore
-.\regravity.exe --help
-```
+- **Fordítás forrásból** (Windows, PowerShell 7, Go 1.26.3+, Wails v2 CLI): `.\build.ps1 -Target gui` → `build/bin/regravity.exe`.
 
-A Windows-verzió elkészítéséhez PowerShell 7, Go 1.26.3+ és Wails v2 CLI szükséges. Futtassa a projekt mappájában a `.\build.ps1 -Target gui` parancsot. Az eredmény a `build/bin/regravity.exe` fájl. Ha hiányzik a WebView2, telepítse a [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download) összetevőt, majd indítsa újra a Regravityt.
+## Hibaelhárítás
 
-## Licenc
+- **Hiányzó WebView2 indításkor** — Telepítse a [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download) összetevőt, majd indítsa újra a `regravity.exe` fájlt.
 
-A Regravity független közösségi projekt. A Google és az Antigravity nem áll kapcsolatban vele, és hivatalosan nem támogatja. A Google Antigravity és a kapcsolódó védjegyek a tulajdonosaikat illetik. Az eszköz személyes és oktatási célra használható, az érintett szoftver feltételeinek betartásával.
+---
 
-[MIT-licenc](../../LICENSE)
+## Felelősségkizárás
+
+1. Ez egy nem hivatalos, közösség által karbantartott projekt, amely nem áll kapcsolatban a Google-lel vagy az Antigravityvel, és nem rendelkezik azok jóváhagyásával vagy felhatalmazásával.
+2. A Google Antigravity és a kapcsolódó védjegyek a megfelelő tulajdonosaikhoz tartoznak.
+3. Ez az eszköz személyes és oktatási használatra készült. Kérjük, tartsa be az érintett szoftverek használati feltételeit.
+
+[MIT-licenc](../../LICENSE) · [Fordítási források és licencek](../../assets/patches/TRANSLATION-NOTICES.txt)

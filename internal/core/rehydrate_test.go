@@ -404,6 +404,29 @@ func TestRehydrateHookScriptsExecution(t *testing.T) {
 				t.Fatalf("expected cold-start guard to skip old compaction, got %v", coldRes)
 			}
 
+			// Case 3b: Already-tracked conversation (prevState exists from pre-compaction turns)
+			// must NOT treat its first mid-turn compaction + >12 parallel tool outputs as a cold start.
+			trackedDir := filepath.Join(dir, "tracked-midturn")
+			_ = os.MkdirAll(trackedDir, 0o755)
+			trackedTr := filepath.Join(trackedDir, "transcript.jsonl")
+			initialLine := `{"step_index":0,"type":"USER_INPUT","content":"<USER_REQUEST>Keep tracking across parallel tools</USER_REQUEST>"}` + "\n"
+			_ = os.WriteFile(trackedTr, []byte(initialLine), 0o600)
+			if pre := runHookCommand(t, tc.runtime, scriptPath, map[string]any{"transcriptPath": trackedTr}); len(pre) != 0 {
+				t.Fatalf("expected {} on pre-compaction turn, got %v", pre)
+			}
+			midLines := []string{
+				strings.TrimSpace(initialLine),
+				`{"step_index":1,"type":"CHECKPOINT","created_at":"2026-12-12T02:30:00Z"}`,
+			}
+			for i := 2; i < 18; i++ {
+				midLines = append(midLines, `{"step_index":2,"type":"GENERIC","status":"DONE","content":"OK"}`)
+			}
+			_ = os.WriteFile(trackedTr, []byte(strings.Join(midLines, "\n")+"\n"), 0o600)
+			midRes := runHookCommand(t, tc.runtime, scriptPath, map[string]any{"transcriptPath": trackedTr})
+			if midSteps, ok := midRes["injectSteps"].([]any); !ok || len(midSteps) != 1 {
+				t.Fatalf("expected tracked conversation to inject after mid-turn compaction with >12 parallel tool steps (%s), got %v", tc.runtime, midRes)
+			}
+
 			// Case 4: Filters bare /compact, deduplicates middle turns while preserving Initial + last 2
 			// true turn numbers, pins anchor docs against eviction, excludes brain/scratch & .system_generated,
 			// and deduplicates Windows path variants.

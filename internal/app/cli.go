@@ -300,9 +300,6 @@ func RunCLI(svc *core.Service, args []string) int {
 
 	switch cmd {
 	case "apply":
-		if sameLocale(opts.Locale, core.EnglishLocale) && opts.SessionMetrics == nil && opts.EffortSlider == nil && opts.FloatingHud == nil && opts.AccountModels == nil {
-			return cliRestore(svc, opts, confirm)
-		}
 		return cliApply(svc, opts, confirm)
 	case "restore":
 		return cliRestore(svc, opts, confirm)

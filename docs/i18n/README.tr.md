@@ -1,10 +1,10 @@
 <div align="center">
   <h1><img src="../images/regravity.svg" width="100%" alt="Regravity · Google Antigravity · Windows x64"></h1>
-  <p><strong>Google Antigravity</strong> için taşınabilir Windows aracı: 18 çeviri paketi, oturum ölçümleri ve model kotaları, düşünme düzeyi kaydırıcısı, yüzen durum çubuğu, yerel oturum kullanımı ve arşiv yönetimi, Google hesap değiştirme ve ChatGPT veya OpenAI uyumlu modeller. Ayar penceresi 19 dili destekler.</p>
+  <p><strong>Antigravity arayüzünü çevirin, kotaları izleyin ve kendi modellerinizi kullanın.</strong></p>
   <p>
-    <a href="https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe"><img src="https://img.shields.io/badge/Download-Latest_(Windows_x64)-087F68?style=for-the-badge" alt="Windows x64 için son kararlı sürümü indir"></a>
-    <a href="https://github.com/wadewu-ml/regravity/releases"><img src="https://img.shields.io/badge/Releases-GitHub-26344D?style=for-the-badge&logo=github" alt="GitHub sürümleri"></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.40.0_tested-26344D?style=for-the-badge" alt="Antigravity 2.40.0 ile test edildi">
+    <a href="https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe"><img src="https://img.shields.io/badge/Download-Latest_(Windows_x64)-087F68?style=for-the-badge" alt="Windows x64 için en son Regravity sürümünü indir"></a>
+    <a href="https://github.com/wadewu-ml/regravity/releases"><img src="https://img.shields.io/badge/Releases-GitHub-26344D?style=for-the-badge&logo=github" alt="GitHub Sürümleri"></a>
+    <img src="https://img.shields.io/badge/Antigravity-2.40.0_tested-26344D?style=for-the-badge" alt="Antigravity App 2.40.0 ile test edildi">
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-26344D?style=for-the-badge" alt="MIT Lisansı"></a>
   </p>
   <p>
@@ -14,117 +14,81 @@
   </p>
 </div>
 
-## Neler içerir
+[Hızlı başlangıç](#hızlı-başlangıç) · [Sohbet denetimleri](#sohbet-denetimleri) · [Hesaplar ve modeller](#hesaplar-ve-modeller) · [Oturumlar ve ağ](#oturumlar-ve-ağ) · [Güncelleme ve geri yükleme](#güncelleme-ve-geri-yükleme) · [CLI](#powershell)
 
-- **18 çeviri paketi, sohbetlere sıfır müdahale** — Ayarları, sohbet denetimlerini, model menülerini, yerel menüleri ve çıkış uyarılarını `zh-CN`, `zh-Hant`, `ja`, `ko`, `de`, `es`, `fr`, `pt-BR`, `ru`, `tr`, `vi`, `it`, `ar`, `id`, `pl`, `cs`, `hu`, `bg` dillerine çevirir; istemlerinize ve konuşmalarınıza dokunmaz.
-- **Oturum ölçümleri ve model kotaları** *(isteğe bağlı)* — Model seçicinin yanına uyarlanabilir bir kapsül ekler (geniş yerleşimlerde etkin model kotasını ve akış hızını gösterecek şekilde genişler veya tek tıkla yalnızca halka moduna geçer) ve bağlam kullanımı, akış ile toplam hız, önbellek isabet oranı, ilk tokene kadar geçen süre ve yerel sıfırlanma saatleri için ayrıntı paneli sunar.
-- **Düşünme düzeyi kaydırıcısı** *(isteğe bağlı)* — Düşünme düzeyi seçilebilen modeller için model seçiciye yerleşik bir kapsül kaydırıcı ekler.
-- **Yüzen durum çubuğu** *(isteğe bağlı)* — Antigravity arka plandayken çalışan, onay bekleyen, tamamlanan ve hata veren sohbetler için her zaman üstte duran kompakt bir çubuk gösterir. Herhangi bir satıra tıklayarak doğrudan o sohbete dönün, çubuğu mini kapsüle daraltın veya opaklık, sabitleme, ön planda görünürlük ve sesli uyarıyı doğrudan çubuktan ayarlayın.
-- **Sıkıştırma sonrası bağlam kurtarma** *(isteğe bağlı)* — Uzun sohbet sıkıştırmasından sonra temel hedefleri ve etkin dosya bağlamını geri yüklemek için yerel bir Antigravity `PreInvocation` kancası kaydeder (istemciye yama uygulamadan anında geçerli olur).
-- **Oturum kullanımı ve yerel oturum arşivi** *(yerleşik, salt okunur)* — **Oturum kullanımı** altında toplam token sayılarını, önbellek isabet oranlarını, etkinlik ısı haritasını ve günlük eğilimleri inceleyin; **Oturumlar** altında arama yapın, projeye göre gruplayın, okuyun (katlanabilir düşünme blokları ve tek tıkla araç gizleme ile), notlu yer imleri ekleyin, Markdown olarak dışa aktarın ve eski sohbetleri Geri Dönüşüm Kutusu’na gönderin.
-- **Sağlayıcılar ve modeller** *(isteğe bağlı)* — Paylaşılan yerel geçmişle Google hesapları arasında geçiş yapın ve her hesabın abonelik kademesini (`FREE` / `PRO` / `ULTRA`) ve kalan kotalarını doğrudan Regravity içinde görün; ChatGPT abonelik modellerini (Hızlı mod dahil) veya özel OpenAI uyumlu servisleri doğrudan sohbette ve Orchestrator yürütücüsü olarak kullanın.
-- **Ağ testi** *(yerleşik, isteğe bağlı)* — Sistem/ortam proxy’lerini ve TUN bağdaştırıcılarını algılar, IPv4/IPv6 çıkışlarını ve bölge çakışmalarını denetler, YZ hizmetlerini (Google, Antigravity API, Gemini, ChatGPT, Claude, Grok, Meta AI, Perplexity, GitHub ve özel hizmetler) veya yayın dahil tam testi, ayrıca hız testini ve maskelenmiş rapor kopyalamayı sunar.
-- **Modüler ve bayt düzeyinde geri alınabilir** — Her geliştirme bağımsız olarak ve yerleşik İngilizce arayüzle birlikte çalışır. Uyguladıktan sonra aracı kapatabilir ve istediğiniz zaman temiz yedekten resmi sürüme geri dönebilirsiniz.
+## Hızlı başlangıç
 
-## Başlarken
+**Windows x64** için [regravity.exe dosyasını indirin](https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe) ve kurulum yapmadan doğrudan çalıştırın. Ayar penceresi sol alttan değiştirilebilen 19 dili destekler.
 
-Sol kenar çubuğunun sol altındaki dil seçiciden **Türkçe**’yi seçin; hemen üzerindeki **Hesap bilgilerini gizle** anahtarı ekran görüntüleri için tüm görünümlerde hassas bilgileri maskeler ve **Ayarlar** bölümünden **Görünüm** seçeneğini **Sistem**, **Açık** veya **Koyu** olarak değiştirebilirsiniz.
-
-1. `regravity.exe` dosyasını açın. Yanlış klasör seçildiyse **Konumu değiştir** ile `Antigravity.exe` dosyasının bulunduğu klasörü seçin.
-2. **Dil** altında **Türkçe** seçin (yalnızca isteğe bağlı özellikleri istiyorsanız **English** olarak bırakın).
-3. Sol kenar çubuğundan **Özellikler** bölümünü açıp **Oturum ölçümleri**, **Düşünme düzeyi kaydırıcısı**, **Yüzen durum çubuğu** veya **Sıkıştırma sonrası bağlam kurtarma** seçeneklerini etkinleştirin.
-4. Çalışmanızı kaydedip Antigravity’yi kapatın ve sağ alttaki **Değişiklikleri uygula** düğmesine tıklayın. Antigravity yeniden açılınca Regravity’yi kapatabilirsiniz.
+1. **Klasörü doğrulayın.** Gerekirse **Konumu değiştir** ile `Antigravity.exe` dosyasını içeren klasörü seçin.
+2. **Ayarlarınızı seçin.** **Dil** altında 18 çeviriden birini seçin veya İngilizceyi koruyun. **Özellikler** altında yalnızca istediğiniz denetimleri etkinleştirin. Çeviri, istemlerinize ve sohbet geçmişinize dokunmaz.
+3. **Çalışmanızı kaydedin** ve Antigravity'den çıkın. **Değişiklikleri uygula** düğmesine tıklayın. Antigravity yeniden açıldığında Regravity'yi kapatabilirsiniz.
 
 > [!WARNING]
-> **Çıkmaya zorla ve yeniden dene** açık oturumları keser. Kaydedilmemiş değişiklikleri korumak için önce Antigravity’den normal şekilde çıkın.
+> Antigravity sistem tepsisinde çalışmaya devam ediyorsa oradan çıkın. **Çıkmaya zorla ve yeniden dene** oturumları kesintiye uğratabilir ve kaydedilmemiş düzenlemelerin kaybolmasına yol açabilir.
 
 <p align="center">
-  <a href="../images/language-settings.webp"><img src="../images/language-settings.webp" width="580" alt="Çince ayar penceresi, Antigravity 2.37.0"></a>
+  <a href="../images/language-settings.webp"><img src="../images/language-settings.webp" width="58%" alt="Antigravity v2.37.0, kenar çubuğu gezintisi ve Basitleştirilmiş Çince seçimiyle Regravity kurulum penceresi"></a>
+  <a href="../images/session-quota-before-first-call.webp"><img src="../images/session-quota-before-first-call.webp" width="40%" alt="Model seçicinin yanındaki halkanın üzerinde açılan oturum ölçümleri ve kalan model kotası paneli"></a>
 </p>
 
-## Oturum ölçümleri ve düşünme düzeyi
+<p align="center"><sub>Antigravity 2.37.0 üzerinde kurulum penceresi · İlk model çağrısından önce kota görünümü</sub></p>
 
-Yer yeterliyse model seçicinin yanındaki gösterge genişleyerek etkin modelin kotasını ve akış hızını gösterir. Google’ın model gruplarına göre kalan kotalarını görmek için göstergenin, yerel sıfırlanma saatini görmek için yüzde değerinin üzerine gelin. Model çağrısından sonra her panel bağlam kullanımını, akış hızını, düşünme token’larını içeren toplam çıktı hızını, önbellek isabet oranını ve ilk tokene kadar geçen süreyi gösterir. Paneli sabitlemek veya kapatmak için göstergeye tıklayın. Başlıktaki düğme **Otomatik** ve **Yalnızca halka** seçenekleri arasında geçiş yapar.
+## Sohbet denetimleri
+
+| Özellikler'de etkinleştirin | Nerede kullanılır |
+| --- | --- |
+| **Oturum ölçümleri** | 5 saatlik ve haftalık kotalar ile sıfırlanma saatlerini görmek için model seçicinin yanındaki halkanın üzerine gelin. Çağrı sonrasında bağlam kullanımını, hızı, önbellek isabetlerini ve ilk tokene kadar geçen süreyi inceleyin. |
+| **Düşünme düzeyi kaydırıcısı** | Model menüsünü açın, desteklenen bir düzeye sürükleyin ve uygulamak için bırakın. |
+| **Yüzen durum çubuğu** | Arka plandaki sohbetleri izleyin, onay isteklerini fark edin ve ilgili sohbete dönmek için bir satıra tıklayın. Çubuğu daraltın veya çekmecesinden opaklık ve sesi ayarlayın. |
+| **Sıkıştırma sonrası hafıza desteği** | Uzun bir sohbet sıkıştırıldıktan sonraki ilk çağrıya isteklerin, etkin adımların, son hataların, dosyaların ve mevcut Git durumunun tek seferlik bir özetini ekler. |
+
+**Sıkıştırma sonrası hafıza desteği** anında devreye girer. Node.js, Python 3 veya PowerShell kullanarak `~/.gemini/config/hooks.json` dosyasına bir `PreInvocation` kancası kaydeder. Özet, yaygın gizli bilgileri filtreler ve varsayılan olarak 16 KiB sınırını kullanır. Çalışma alanı ayrıntılarının model bağlamına eklenmesini istemiyorsanız kapalı bırakın.
+
+<a href="../images/floating-hud.webp"><img src="../images/floating-hud.webp" width="100%" alt="Açık temada daraltılmış mini kapsüllü ve koyu temada yerleşik ayarlar çekmecesi açık yüzen durum çubuğu"></a>
+
+<details>
+<summary>Yüksek ve en yüksek düşünme düzeylerini karşılaştırın</summary>
 
 <p align="center">
-  <a href="../images/session-quota-before-first-call.webp"><img src="../images/session-quota-before-first-call.webp" width="420" alt="İlk iletiden önce model kotası"></a>
+  <a href="../images/thinking-effort-high.webp"><img src="../images/thinking-effort-high.webp" width="49%" alt="Düşünme düzeyi yüksek olarak ayarlanmış model seçici"></a>
+  <a href="../images/thinking-effort-max.webp"><img src="../images/thinking-effort-max.webp" width="49%" alt="Düşünme düzeyi en yüksek olarak ayarlanmış model seçici"></a>
 </p>
+</details>
 
-Düşünme düzeyini destekleyen modellerde kaydırıcı, model menüsünde **Kullanımı Görüntüle** seçeneğinin üzerinde görünür. Yeni düzeyi seçmek için kaydırıp bırakın.
-
-<p align="center">
-  <a href="../images/thinking-effort-high.webp"><img src="../images/thinking-effort-high.webp" width="310" alt="Model menüsünde yüksek düşünme düzeyi"></a>
-  <a href="../images/thinking-effort-max.webp"><img src="../images/thinking-effort-max.webp" width="310" alt="Model menüsünde en yüksek düşünme düzeyi"></a>
-</p>
-
-## Güncelleme ve geri yükleme
-
-- Regravity güncellemesi çevirileri veya ek özellikleri değiştiriyorsa değişiklikleri kullanmak için **Yeniden uygula** düğmesine tıklayın. Antigravity güncellemesinden sonra çeviriler veya ek özellikler kaybolursa desteklenen sürümü kontrol edip ayarlarınızı yeniden uygulayın. Uyumlu bir Regravity güncellemesi yayınlanana kadar yeni bir Antigravity sürümünde Google hesabı değiştirme ve harici modeller kullanılamayabilir; bunlara ihtiyaç duyuyorsanız Antigravity’yi güncellemeyi erteleyin.
-- Sol kenar çubuğundaki **Ayarlar** öğesinde mavi nokta görünüyorsa yeni sürüm vardır; sürüm notlarını incelemek ve yerinde güncellemek için açın. Otomatik kontrolü **Ayarlar** bölümünden açıp kapatabilir, **Güncellemeleri kontrol edin** ile istediğiniz zaman elle kontrol edebilirsiniz. Uygulama içinden güncelleme yapamıyorsanız [`regravity.exe`](https://github.com/wadewu-ml/regravity/releases/latest/download/regravity.exe) dosyasını indirin, Regravity’yi kapatın ve eski dosyayı değiştirin. Ayarlarınız korunur.
-- Orijinal sürüme dönmek için Antigravity’yi kapatın, sol kenar çubuğundan **Ayarlar** bölümünü açın, **Orijinali geri yükle** düğmesine tıklayıp onaylayın.
+## Hesaplar ve modeller
 
 > [!IMPORTANT]
-> İlk uygulamada oluşturulan `resources/app.asar.clean-backup` dosyasını saklayın.
+> Google hesabı değiştirme ve harici modeller doğrulanmış bir Antigravity derlemesi gerektirir (şu anda Windows x64 üzerinde **2.40.0**). Bu özelliklere güveniyorsanız uyumlu bir Regravity sürümü yayınlanana kadar Antigravity'yi güncellemeyi erteleyin.
 
-### Yüzen durum çubuğu
-
-**Özellikler** altında **Yüzen durum çubuğu** seçeneğini etkinleştirip değişikliklerinizi uygulayın:
-
-- **Arka plan etkinliği tek bakışta** — Antigravity odakta değilken kompakt bir yüzen pencere, çalışan, onay bekleyen, tamamlanan ve hata veren sohbetleri durum simgeleri, geçen süre sayaçları ve çalışma alanı etiketleriyle iki satırlı kayıtlar halinde listeler. Antigravity’yi öne getirmek ve doğrudan o sohbete geçmek için bir satıra tıklayın.
-- **Mini kapsül, temizleme ve akıllı gizleme** — Çubuğu durumlara göre sayaçlar gösteren ince bir mini kapsüle daraltın, yeniden konumlandırmak için sürükleyin (yeniden boyutlandırma en yakın ekran kenarına sabit kalır) ve biten satırları tek tek kapatın veya tümünü bir kerede temizleyin. Çubuğu kapattığınızda, başka bir sohbet onay bekleyene, tamamlanana veya hata verene kadar gizli kalır.
-- **Yerleşik ayarlar çekmecesi** — Çubuktaki dişli simgesine tıklayarak **Opaklık** (%55–%100; panel kapalıyken üzerine gelindiğinde %100’e döner), **Her zaman üstte**, **Antigravity etkinken de göster** ve **Sesli uyarı** ayarlarını yapın.
+- **Google hesapları**: Antigravity içinde oturum açın, ardından **Google hesapları** bölümünde **Geçerli hesabı kaydet** düğmesine tıklayın. Yerel projeleri ve geçmişi paylaşan ek hesaplar eklemek için **Google hesabı ekle** düğmesini kullanın, `FREE`/`PRO`/`ULTRA` kademelerini ve kotaları inceleyin ve **Değiştir ve yeniden başlat** ile geçiş yapın.
+- **ChatGPT ve özel hizmetler**: **Sağlayıcılar ve modeller** bölümünde ChatGPT oturumu açın veya OpenAI uyumlu özel hizmetler ekleyin (**Chat Completions** ya da **Responses**, yerel geri döngü ağ geçitleri dahil). Modelleri seçin, **Seçilenleri test et** ile toplu doğrulayın, desteklenen ChatGPT modellerinde **Fast mode** (hızlı mod) düğmesini açıp kapatın ve sağlayıcı türüne göre Orchestrator yürütmesini isteğe bağlı olarak etkinleştirin.
+- **Gizlilik ve temizlik**: Her sağlayıcının bağımsız bir anahtarı vardır; kapatıldığında kayıtlı anahtarlar ve seçimler korunur. **Hesap bilgilerini gizle** uygulama genelinde yolları, hesapları, URL'leri, IP adreslerini ve günlükleri maskeler.
 
 <p align="center">
-  <a href="../images/floating-hud.webp">
-    <img src="../images/floating-hud.webp" width="600" alt="Açık temada daraltılmış mini kapsüllü ve koyu temada yerleşik ayarlar çekmecesi açık yüzen durum çubuğu">
-  </a>
-  <br>
-  <sub>Açık temada (genişletilmiş kart ve mini kapsül) ve koyu temada yerleşik ayarlar çekmecesi açık yüzen durum çubuğu.</sub>
-</p>
-
-### Sıkıştırma sonrası bağlam kurtarma
-
-Regravity’de **Sıkıştırma sonrası bağlam kurtarma** anahtarını açtığınızda değişiklik hemen geçerli olur — **Değişiklikleri uygula** adımı veya Antigravity yeniden başlatması gerekmez:
-
-- **Müdahalesiz kanca ve otomatik çalışma zamanı** — `Node.js → Python 3 → PowerShell` sırasıyla yerel çalışma zamanını seçer, yardımcı betiği yazar ve mevcut özel kancalarınızı koruyarak `~/.gemini/config/hooks.json` dosyasına `regravity-compact-rehydrate` (`PreInvocation`) kaydını ekler. Anahtarı kapatmak kaydı ve betiği kaldırır (**Orijinali geri yükle** yalnızca istemci arşivini geri yükler, `hooks.json` dosyasına dokunmaz).
-- **Her yeni sıkıştırmada bir kez çalışır** — Normal turlarda neredeyse sıfır yükle hemen `{}` döner. Yalnızca konuşma günlüğünde yeni bir sıkıştırma algılandığında kısa kurtarma özetini (ilk istek ve son kullanıcı istekleri, yakın zamanda düzenlenen ve incelenen dosyalar, son önemli işlemler) bir kez enjekte eder; açılmadan önceki eski sıkıştırmaları atlar.
-- **Gizli bilgi maskeleme ve isteğe bağlı kullanım** — Enjeksiyon öncesinde yaygın kimlik bilgilerini (Bearer belirteçleri, API anahtarları, özel anahtarlar vb.) maskeler ve çıktı boyutunu sınırlar (varsayılan 16 KB). Yerleşik sıkıştırma sizin için yeterliyse kapalı bırakabilir; uzun sohbetlerde erken kısıtlar unutuluyorsa açabilirsiniz.
-
-### Sağlayıcılar ve modeller
-
-> [!IMPORTANT]
-> Google hesabı değiştirme ve harici model entegrasyonu doğrulanmış bir Antigravity sürümü gerektirir (şu anda Windows x64 üzerinde **2.40.0**). Yeni bir Antigravity güncellemesinin ardından, uyumlu bir Regravity sürümü yayınlanana kadar bu iki özellik geçici olarak kullanılamayabilir (çeviriler ve diğer geliştirmeler genellikle etkilenmez). Bunlara ihtiyaç duyuyorsanız, Regravity yeni sürümü destekleyene kadar Antigravity’yi güncellemeyi erteleyin.
-
-Windows x64 için Antigravity 2.40.0 kurulumunda özelliği etkinleştirmek için sol kenar çubuğundan **Google hesapları** veya **Sağlayıcılar ve modeller** bölümünü açın:
-
-- **Google hesapları ve ChatGPT aboneliği** — Antigravity’de Google hesabınızla giriş yapın ve Regravity’de **Geçerli hesabı kaydet** düğmesini seçin. Başka bir Google hesabı eklemek için **Google hesabı ekle**’yi seçerek geçerli hesabı yedekleyip Antigravity’yi oturum açma ekranında yeniden başlatın ve bu ekranda giriş yapın; Regravity yeni hesabı otomatik olarak kaydeder. Kayıtlı hesaplar abonelik kademesi rozetlerini (`FREE`, `PRO`, `ULTRA`) ve model grubuna göre kalan kotalar ile sıfırlanma saatlerini gösterir; böylece **Değiştir ve yeniden başlat**’a tıklamadan önce kullanılabilirliği görebilirsiniz. ChatGPT için varsayılan tarayıcıyla giriş yapın veya bağlantıyı aynı bilgisayardaki başka bir tarayıcıya kopyalayın; tüm Google hesapları yerel projeleri ve sohbet geçmişini paylaşır. **Modeller** altında ChatGPT modellerini seçip bir kez uygulayın; Orchestrator erişimi olan Google hesaplarıyla Neon planlama + GPT yürütme seçeneğini etkinleştirebilirsiniz.
-- **Özel OpenAI uyumlu servisler** — **Sağlayıcılar → Özel hizmetler** altında ad ve API taban URL’si girin, servis kimlik doğrulama gerektiriyorsa anahtar ekleyin (kimlik doğrulamasız servisler için boş bırakılabilir); **Chat Completions** (varsayılan) veya **Responses** seçin (Magpie gibi yerel ağ geçitleri `http://127.0.0.1:3425/v1` kullanabilir). **Modeller** altında model listesini çekin veya tam model ID’si ekleyin, servisler arasında model çiplerini seçin, toplu sohbet ve araç testi için **Seçilenleri test et**’e tıklayın ve bir kez uygulayın; **Model ayarları** ile görünen adları düzenleyin, tek bir modeli test edin veya bağlam penceresini ayarlayın (varsayılan 8.192 token). Orchestrator erişimiyle özel hizmet modellerini de ayrı olarak yürütücü seçebilir ve **Model ayarları**ndan bağlam penceresini doğrulayabilirsiniz.
-- **Bağımsız anahtarlar, Hızlı mod ve gizlilik** — ChatGPT ve her özel servis ayrı anahtara sahiptir. Yeni eklenen servis kapalı başlar ve ilk modeli seçildiğinde beklemede görünür; etkinleştirmek için **Uygula ve yeniden başlat**a tıklayın, bekleyen değişiklikleri atmak için **Değişiklikleri iptal et**i seçin. Kapatmak hesapları, anahtarları, seçimleri ve Orchestrator yürütücü ayarlarını koruyarak modelleri gizler. Desteklenen ChatGPT modellerinde adın yanındaki şimşek simgesi **Hızlı mod**u değiştirir (daha fazla abonelik kotası harcar; hesap ve modele göre kaydedilir). Uygulama genelinde kurulum yollarını, hesapları, servis URL’lerini, oturum kullanımını, oturumları ve günlükleri maskelemek için sol kenar çubuğunun altındaki **Hesap bilgilerini gizle** anahtarını kullanın.
-- **Veri yönlendirme, hesap değiştirme ve temizleme** — Abonelik veya özel servis kullanıldığında sohbet geçmişi, kod ve araç sonuçları ilgili hesap/anahtar ile OpenAI’a veya seçilen servise gönderilir. ChatGPT hesabı değiştirmek onay ister ve yeniden başlatmadan uygulanır (bekleyen araç sonuçları isteği yapan hesaba döner); Google hesabı değiştirmek ise **Değiştir ve yeniden başlat** ile yapılır. Devre dışı bırakma veya geri yükleme yerel kayıtları korur: ChatGPT bağlantısını kesmek için Regravity’den kaldırın. Kayıtlı bir Google hesabını kaldırmak yalnızca Regravity’deki yerel kopyayı siler; geçerli Google oturumunu sonlandırmak için Antigravity’de çıkış yapın.
-
-<p align="center">
-  <a href="../images/google-accounts.webp"><img src="../images/google-accounts.webp" width="580" alt="ULTRA, PRO ve FREE kademe rozetleri ile modele göre gruplanmış kota çubuklarını gösteren kayıtlı Google hesapları"></a>
-  <br>
-  <sub>Abonelik kademesi rozetleri ve model grubuna göre kota özetiyle kayıtlı Google hesapları (gizlilik maskesi etkin).</sub>
+  <a href="../images/google-accounts.webp"><img src="../images/google-accounts.webp" width="560" alt="ULTRA, PRO ve FREE kademe rozetleri ile gruplanmış model kota çubuklarını gösteren kayıtlı Google hesapları"></a>
 </p>
 
 <p align="center">
-  <a href="../images/providers.webp"><img src="../images/providers.webp" width="49%" alt="Hesap ayrıntıları gizlendiğinde sağlayıcı anahtarları"></a>
+  <a href="../images/providers.webp"><img src="../images/providers.webp" width="49%" alt="Hesap bilgileri gizlenmiş sağlayıcı anahtarları"></a>
   <a href="../images/model-selection.webp"><img src="../images/model-selection-preview.webp" width="49%" alt="Sohbet için birden fazla model seçimi"></a>
 </p>
+
+<details>
+<summary>Model menüsü, hızlı mod ve Orchestrator ekran görüntülerini görün</summary>
 
 <table>
   <tr>
     <td width="35%" valign="top">
       <p align="center">
-        <a href="../images/chat-model-menu.webp"><img src="../images/chat-model-menu.webp" width="305" alt="Sohbet modeli menüsü ve düşünme düzeyi kaydırıcısı"></a><br>
-        <sub>Sohbet modeli menüsü ve düşünme düzeyi kaydırıcısı</sub>
+        <a href="../images/chat-model-menu.webp"><img src="../images/chat-model-menu.webp" width="305" alt="Sohbet modeli seçicisi ve düşünme düzeyi kaydırıcısı"></a><br>
+        <sub>Sohbet modeli seçicisi ve düşünme düzeyi kaydırıcısı</sub>
       </p>
     </td>
     <td width="65%" valign="middle">
       <p align="center">
-        <a href="../images/chat-fast-mode.webp"><img src="../images/chat-fast-mode.webp" width="360" alt="GPT-6.2 Sol hızlı mod ipucunda 2 kat hız ve daha yüksek kota kullanımı gösterilir"></a><br>
-        <sub>GPT-6.2 Sol hızlı mod ipucunda 2 kat hız ve daha yüksek kota kullanımı gösterilir</sub>
+        <a href="../images/chat-fast-mode.webp"><img src="../images/chat-fast-mode.webp" width="360" alt="GPT-6.2 Sol için hızlı mod ipucu: 2× hız ve daha yüksek kullanım"></a><br>
+        <sub>GPT-6.2 Sol için hızlı mod ipucu: 2× hız ve daha yüksek kullanım</sub>
       </p>
       <p align="center">
         <a href="../images/orchestrator-models.webp"><img src="../images/orchestrator-models.webp" width="570" alt="Orchestrator ayarları: Gemini 4 Neon planlar, GPT-6.2 Sol yürütür"></a><br>
@@ -133,49 +97,51 @@ Windows x64 için Antigravity 2.40.0 kurulumunda özelliği etkinleştirmek içi
     </td>
   </tr>
 </table>
+</details>
 
-### Oturum kullanımı ve yerel oturum arşivi
+## Oturumlar ve ağ
 
-Her iki görünüm de doğrudan Regravity içinde yer alır ve yerel Antigravity verilerini salt okunur kipte okur — istemciye yama uygulamak veya yeniden başlatmak gerekmez:
+Bu araçlar Antigravity'ye yama uygulamadan doğrudan Regravity içinde çalışır.
 
-- **Oturum kullanımı** — Yerel sohbet veritabanlarını tarayarak toplam token sayısını, önbellek isabet oranını, etkinlik ısı haritasını, günlük eğilimleri ve model ile çalışma alanına göre dağılımları özetler.
-- **Oturumlar** — Başlıklar, mesajlar ve kod genelinde tam metin arama; çalışma alanına göre filtreleme ve sıralama (en yeni, en eski, projeye göre gruplanmış, boyut, mesaj sayısı); katlanabilir düşünme blokları, daraltılmış ardışık araç adımları ve **Araçları göster** anahtarıyla sohbet okuyucu (kopyalama ve `.md` dışa aktarımında da geçerlidir); aranabilir notlarla mesaj veya tüm oturum yer imleri; ve Windows Geri Dönüşüm Kutusu’na tekli ya da toplu temizleme.
+- **Oturum kullanımı**, toplam token sayılarını, önbellek isabetlerini, güne göre etkinliği ve modele göre kullanımı gösterir. Son sohbetleri çalışma alanına veya anahtar sözcüğe göre filtreleyin.
+- **Oturumlar**, yerel geçmişte arama yapar. Markdown okuyun, düşünme bloklarını ve araç çağrılarını daraltın, notlarla yer imi ekleyin, Markdown olarak dışa aktarın veya eski oturumları Geri Dönüşüm Kutusu'na taşıyın.
+- **Ağ testi**, proxy ayarlarını ve IPv4/IPv6 bölgelerini karşılaştırır. YZ hizmeti denetimlerini veya yayın siteleriyle birlikte tam testi çalıştırın, hız ile gecikme dalgalanmasını ölçün ve maskelenmiş raporu kopyalayın.
 
 <p align="center">
-  <a href="../images/session-usage.webp"><img src="../images/session-usage.webp" width="49%" alt="Token özeti, etkinlik ısı haritası ve günlük eğilimleri gösteren oturum kullanımı panosu"></a>
+  <a href="../images/session-usage.webp"><img src="../images/session-usage.webp" width="49%" alt="Token özeti, etkinlik ısı haritası ve günlük eğilim içeren oturum kullanımı panosu"></a>
   <a href="../images/sessions-archive.webp"><img src="../images/sessions-archive.webp" width="49%" alt="Koyu temada yer imleri, düşünme bloğu ve araç çağrısı anahtarıyla yerel oturum arşivi"></a>
-  <br>
-  <sub>Oturum kullanımı panosu (açık tema) ve yerel oturum arşivi okuyucusu (koyu tema).</sub>
 </p>
+
+## Güncelleme ve geri yükleme
+
+- **Güncelleme**: Mavi nokta göründüğünde **Ayarlar** üzerinden güncelleyin veya çalıştırılabilir dosyayı değiştirin. İstemci ya da araç güncellemesinden sonra Regravity'yi yeniden açıp **Yeniden uygula** düğmesine tıklayın. Kurulum penceresini açmak, etkinleştirilmiş hafıza desteğini de yeniler.
+- **Geri yükleme**: Çalışmanızı kaydedin, Antigravity'den çıkın ve **Ayarlar → Orijinali geri yükle** seçeneğini kullanın. `resources/app.asar.clean-backup` dosyasını yerinde tutun. Hafıza desteğini kaldırmak için **Özellikler** altından ayrıca kapatın.
 
 ## PowerShell
 
-Komutları `regravity.exe` dosyasının bulunduğu klasörde çalıştırın.
+`en` yerine `.\regravity.exe locales` çıktısındaki herhangi bir dil kodunu kullanabilirsiniz.
 
-Sağlayıcıları etkinleştirme ve devre dışı bırakma komutları Antigravity arayüzünü de İngilizceye çevirir. Türkçeyi korumak için `en` yerine `tr` yazın.
-
-| İşlem | Komut |
+| Görev | Komut |
 | --- | --- |
-| Dilleri listele | `.\regravity.exe locales` |
+| Dil kodlarını listele | `.\regravity.exe locales` |
 | Türkçe uygula | `.\regravity.exe apply --locale tr` |
-| İngilizce ve oturum ölçümleri | `.\regravity.exe apply --locale en --session-metrics` |
-| İngilizce ve düşünme düzeyi kaydırıcısı | `.\regravity.exe apply --locale en --effort-slider` |
-| İngilizce ve yüzen durum çubuğu | `.\regravity.exe apply --locale en --floating-hud` |
-| Sağlayıcıları ve modelleri etkinleştir | `.\regravity.exe apply --locale en --account-models` |
-| Sağlayıcıları ve modelleri devre dışı bırak | `.\regravity.exe apply --locale en --account-models=false` |
-| Sıkıştırma sonrası bağlam kurtarmayı etkinleştir | `.\regravity.exe rehydrate --enable` |
-| Sıkıştırma sonrası bağlam kurtarmayı devre dışı bırak | `.\regravity.exe rehydrate --disable` |
-| Anonim tanılama bilgilerini yazdır (JSON) | `.\regravity.exe doctor` |
-| Durumu göster | `.\regravity.exe status` |
-| Orijinal sürüme dön | `.\regravity.exe restore` |
-| Tüm seçenekler | `.\regravity.exe --help` |
+| Ölçümler / kaydırıcı / durum çubuğu | `.\regravity.exe apply --locale en --session-metrics --effort-slider --floating-hud` |
+| Sağlayıcıları etkinleştir / kapat | `.\regravity.exe apply --locale en --account-models` / `.\regravity.exe apply --locale en --account-models=false` |
+| Sıkıştırma sonrası hafıza desteği | `.\regravity.exe rehydrate --enable` / `.\regravity.exe rehydrate --disable` |
+| Durum / tanılama / geri yükleme | `.\regravity.exe status` / `doctor` / `restore` |
 
-Windows’ta kaynaktan derlemek için PowerShell 7, Go 1.26.3+ ve Wails v2 CLI gerekir. Proje klasöründe `.\build.ps1 -Target gui` çalıştırın. Çıktı: `build/bin/regravity.exe`.
+- **Kaynaktan derleme** (Windows, PowerShell 7, Go 1.26.3+, Wails v2 CLI): `.\build.ps1 -Target gui` → `build/bin/regravity.exe`.
 
-Başlatırken WebView2 eksik uyarısı alırsanız [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download) kurup aracı tekrar açın.
+## Sorun giderme
 
-## Lisans
+- **Başlangıçta WebView2 eksik uyarısı** — [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download) bileşenini kurup `regravity.exe` dosyasını yeniden başlatın.
 
-Regravity, topluluk tarafından geliştirilen bağımsız bir araçtır. Google veya Antigravity ile bağlantısı ya da bu kuruluşların onayı yoktur. Google Antigravity ve ilgili ticari markalar kendi sahiplerine aittir. Araç kişisel ve eğitim amaçlıdır; ilgili yazılımın kullanım koşullarına uyun.
+---
 
-[MIT Lisansı](../../LICENSE)
+## Sorumluluk reddi
+
+1. Bu proje topluluk tarafından sürdürülen resmi olmayan bir çalışmadır; Google veya Antigravity ile bağlantılı değildir, onlar tarafından desteklenmez ya da yetkilendirilmemiştir.
+2. Google Antigravity ve ilgili ticari markalar kendi sahiplerine aittir.
+3. Bu araç kişisel ve eğitim amaçlı kullanım için sunulmaktadır. Lütfen ilgili yazılımların hizmet koşullarına uyduğunuzdan emin olun.
+
+[MIT Lisansı](../../LICENSE) · [Çeviri kaynakları ve lisanslar](../../assets/patches/TRANSLATION-NOTICES.txt)

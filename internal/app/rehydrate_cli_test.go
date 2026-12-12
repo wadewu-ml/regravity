@@ -1,6 +1,9 @@
 package app
 
 import (
+	"bytes"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"regravity/internal/core"
@@ -75,5 +78,61 @@ func TestAppCompactRehydrateBindings(t *testing.T) {
 	disabled, err := app.SetCompactRehydrate(false)
 	if err != nil || disabled.Enabled {
 		t.Fatalf("SetCompactRehydrate(false) failed: %+v err=%v", disabled, err)
+	}
+}
+
+func TestCLIApplyEnglishPreservesFeaturesAndRefreshesHook(t *testing.T) {
+	assets := os.DirFS("../..")
+	store, err := core.NewLocaleStore(assets, assets, "assets/locales", "assets/patches")
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := core.NewService(store)
+	svc.HooksDir = t.TempDir()
+
+	archive, err := os.ReadFile("../../testdata/synthetic-app.asar")
+	if err != nil {
+		t.Fatal(err)
+	}
+	appDir := t.TempDir()
+	resDir := filepath.Join(appDir, "resources")
+	if err := os.MkdirAll(resDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(resDir, "app.asar"), archive, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	hookSt, err := svc.SetRehydrateEnabled(true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stale := []byte("// outdated hook\n")
+	if err := os.WriteFile(hookSt.ScriptPath, stale, 0o700); err != nil {
+		t.Fatal(err)
+	}
+
+	// Plain English CLI apply refreshes an enabled outdated hook script.
+	if code := RunCLI(svc, []string{"apply", "--app-dir", appDir, "--locale", "en", "--no-restart", "--yes"}); code != 0 {
+		t.Fatalf("CLI plain English apply failed with code %d", code)
+	}
+	refreshed, err := os.ReadFile(hookSt.ScriptPath)
+	if err != nil || bytes.Equal(refreshed, stale) {
+		t.Fatalf("expected CLI English apply to refresh enabled hook script")
+	}
+
+	// English CLI apply with no feature flags must preserve an already-installed archive feature.
+	if code := RunCLI(svc, []string{"apply", "--app-dir", appDir, "--locale", "en", "--effort-slider", "--no-restart", "--yes"}); code != 0 {
+		t.Fatalf("CLI English slider apply failed with code %d", code)
+	}
+	if code := RunCLI(svc, []string{"apply", "--app-dir", appDir, "--locale", "en", "--no-restart", "--yes"}); code != 0 {
+		t.Fatalf("CLI English reapply failed with code %d", code)
+	}
+	stAfter, err := svc.GetStatus(appDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stAfter.CurrentLanguage != core.EnglishLocale || !stAfter.EffortSlider {
+		t.Fatalf("expected English + EffortSlider preserved on CLI apply --locale en, got %+v", stAfter)
 	}
 }

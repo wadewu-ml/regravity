@@ -418,7 +418,7 @@ def main():
         emit({})
         return
 
-    if (not prev or not prev.get("lastFingerprint")) and (len(lines) - 1 - last_idx) > COLD_START_GAP:
+    if not prev and (len(lines) - 1 - last_idx) > COLD_START_GAP:
         save_state(
             state_path,
             {"lastFingerprint": fp, "lastSize": current_size, "skippedColdStart": True, "updatedAt": now_iso},
