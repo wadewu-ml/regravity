@@ -10,7 +10,8 @@
     <filter id="glow" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
     <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#bbd7ff" opacity=".19"/></pattern>
     <clipPath id="frame"><rect width="1200" height="264" rx="26"/></clipPath>
-    <path id="mark" d="M-83 77C-51 44-47-94 0-94S51 44 83 77Q89 88 77 90C57 95 26 14 0 14S-57 95-77 90Q-89 88-83 77" fill="#f7fbff"/>
+    <!-- Arch from build/appicon.svg, centered at (256, 250) in the original. -->
+    <path id="mark" transform="translate(0 -2) scale(.65) translate(-256 -250)" d="M 256 108 C 295 108, 315 142, 334 206 C 349 262, 360 324, 405 370 C 414 379, 411 391, 398 392 C 386 393, 373 384, 358 365 C 325 325, 305 261, 256 261 C 207 261, 187 325, 154 365 C 139 384, 126 393, 114 392 C 101 391, 98 379, 107 370 C 152 324, 163 262, 178 206 C 197 142, 217 108, 256 108 Z" fill="#f7fbff"/>
     <path id="arc" d="M-151 20C-151 64 151 64 151 20" stroke="url(#light)" fill="none" stroke-width="9"/>
   </defs>
   <g clip-path="url(#frame)">
